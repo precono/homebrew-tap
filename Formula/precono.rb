@@ -1,26 +1,26 @@
 class Precono < Formula
   desc "Schema-driven diagnostics and logging-channel message contract"
   homepage "https://www.precono.org/"
-  version "0.1.7"
+  version "0.1.8"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/precono/precono-rs/releases/download/v0.1.7/precono-0.1.7-aarch64-apple-darwin.tar.gz"
-      sha256 "d7ee2740a820fe7154ee2341bb4c1a4f08b504e6269567c705405151079bf292"
+      url "https://github.com/precono/precono-rs/releases/download/v0.1.8/precono-0.1.8-aarch64-apple-darwin.tar.gz"
+      sha256 "03bc16ef4ac4932ab255745c95ca987ec441e713c348fd9f6c01b90d3c8c0133"
     else
-      url "https://github.com/precono/precono-rs/releases/download/v0.1.7/precono-0.1.7-x86_64-apple-darwin.tar.gz"
-      sha256 "29c40e198a74ad8766d4c59254fe2403a6a7e5c4a869783e61fa2423156b2099"
+      url "https://github.com/precono/precono-rs/releases/download/v0.1.8/precono-0.1.8-x86_64-apple-darwin.tar.gz"
+      sha256 "653df7b7e9ea9eedfa7baf3b7b0c8344cabbe8c28c9d0b093f319f52c8ff4d78"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/precono/precono-rs/releases/download/v0.1.7/precono-0.1.7-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "29fe24f01fb2352a86e277d02a60e35ea5446a366b096ff8003ebe5c31fd42fe"
+      url "https://github.com/precono/precono-rs/releases/download/v0.1.8/precono-0.1.8-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "b238df9ac88c436bed51d96e64567d775579d7fd91f061729910bcdfd7965dd8"
     else
-      url "https://github.com/precono/precono-rs/releases/download/v0.1.7/precono-0.1.7-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e80e26354ee6b624f5140f35754d95eadc10a095a6c5cfb315e3e38783fe33cc"
+      url "https://github.com/precono/precono-rs/releases/download/v0.1.8/precono-0.1.8-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "6c5c3bc51d509e1905bdef7d3582a1b5cabd5c93b86933f826a8723ceea55d30"
     end
   end
 
