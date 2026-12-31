@@ -1,0 +1,29 @@
+name: Sync formula from latest release
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update Formula/precono.rb when the release changes
+        run: |
+          tmp="$(mktemp)"
+          curl -fsSL -o "$tmp" https://github.com/precono/precono-rs/releases/latest/download/precono.rb
+          if cmp -s "$tmp" Formula/precono.rb; then
+            echo "precono formula is already up to date"
+            exit 0
+          fi
+          cp "$tmp" Formula/precono.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/precono.rb
+          git commit -m "Update precono formula"
+          git push
