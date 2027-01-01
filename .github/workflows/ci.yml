@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1
+        with:
+          ruby-version: '4.0'
+      - name: Validate formula syntax
+        run: ruby -c Formula/precono.rb
+      - name: Verify formula URLs and SHA-256 digests
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import re
+          import urllib.request
+
+          text = open("Formula/precono.rb", encoding="utf-8").read()
+          pairs = re.findall(r'url "([^"]+)"\s*\n\s*sha256 "([0-9a-f]{64})"', text)
+          assert len(pairs) == 4, f"expected 4 platform URLs, found {len(pairs)}"
+          for url, expected in pairs:
+              with urllib.request.urlopen(url, timeout=120) as response:
+                  digest = hashlib.sha256(response.read()).hexdigest()
+              assert digest == expected, f"{url}: {digest} != {expected}"
+              print(f"verified {url}")
+          PY
